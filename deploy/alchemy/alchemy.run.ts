@@ -657,7 +657,7 @@ export default Alchemy.Stack(
           : {}),
         // The audit worker above always binds BROWSER; the app worker checks
         // this before it offers "Render JavaScript".
-        AUDIT_BROWSER_RENDERING: "true",
+        AUDIT_BROWSER_RENDERING: stage === "selfhost" ? "false" : "true",
         TEAM_DOMAIN: access.teamDomain,
         POLICY_AUD: access.policyAud,
 
