@@ -204,7 +204,8 @@ export function DashboardPage({
                 onRetry={() => void overviewQuery.refetch()}
               />
             )}
-            {activation.domain ? (
+            {/* The selfhost overview must not spend DataForSEO credit on page load. */}
+            {activation.domain && import.meta.env.MODE !== "selfhost" ? (
               <DashboardLinkActivity
                 projectId={projectId}
                 domain={activation.domain}
