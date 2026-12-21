@@ -644,7 +644,7 @@ export default Alchemy.Stack(
           ? { mode: "smart" }
           : undefined,
       // Scheduled rank checks — src/server.ts `scheduled` handler.
-      crons: wrangler.triggers.crons,
+      crons: stage === "selfhost" ? [] : wrangler.triggers.crons,
       env: {
         ...resources,
         ...dataEnv,
